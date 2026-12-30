@@ -53,23 +53,25 @@ h3 { font-size: 1.4rem; }
 .meta { margin-top: .4rem; }
 
 #projects > h2 { margin-bottom: 1.25rem; }
-.lead-project { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: center; }
+.lead-project { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem 3rem; align-items: center; }
 .lead-project p + p { margin-top: 1rem; }
-dl.facts { display: grid; gap: 1.1rem; }
-dl.facts div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; gap: 1rem; }
-dl.facts div + div { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+dl.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.75rem; }
 dl.facts dt { font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--accent); }
-dl.facts dd { color: var(--soft); }
+dl.facts dd { margin-top: .4rem; color: var(--soft); line-height: 1.4; }
 
-.slideshow { grid-column: 1 / -1; position: relative; }
-.slides { display: grid; }
-.slides figure { grid-area: 1 / 1; opacity: 0; animation: slide 35s linear infinite both; }
+.slideshow { position: relative; min-width: 0; }
+.slides { display: grid; overflow: hidden; }
+.slides figure { grid-area: 1 / 1; opacity: 0; animation: slide 35s ease-in-out infinite both; }
 .slides figure:nth-child(1) { animation-delay: -1.4s; }
 .slides figure:nth-child(2) { animation-delay: 5.6s; }
 .slides figure:nth-child(3) { animation-delay: 12.6s; }
 .slides figure:nth-child(4) { animation-delay: 19.6s; }
 .slides figure:nth-child(5) { animation-delay: 26.6s; }
-@keyframes slide { 0% { opacity: 0; } 4%, 20% { opacity: 1; } 24%, 100% { opacity: 0; } }
+@keyframes slide {
+  0% { opacity: 0; transform: translateX(100%); }
+  4%, 20% { opacity: 1; transform: none; }
+  24%, 100% { opacity: 0; transform: translateX(-100%); }
+}
 .slides img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 .slides figcaption { margin-top: .75rem; padding-right: 10rem; min-height: 3.2em; font-weight: 600; }
 .pause { position: absolute; bottom: 1.5rem; right: 1rem; opacity: 0; }
@@ -103,6 +105,9 @@ dl.facts dd { color: var(--soft); }
   .card { padding: 1.5rem; }
   .lead-project, .project, .about .wrap { grid-template-columns: minmax(0, 1fr); }
   .lead-project, .project { gap: 1.75rem; }
+  dl.facts { gap: 1rem; }
+  dl.facts dt { font-size: 1.8rem; }
+  dl.facts dd { font-size: .95rem; }
   nav { gap: .9rem; font-size: .95rem; }
   .brand { font-size: 1.1rem; }
 }
@@ -148,13 +153,8 @@ dl.facts dd { color: var(--soft); }
         <p>Connects students with alumni mentors, from the first request to the end of the mentorship. A moderator reviews each request and forwards it to suitable mentors, and the first to accept is matched.</p>
         <p>I took the product from requirements to delivery and led the admin reports, using AI coding tools to move faster.</p>
         <p class="tech">Flask, PostgreSQL, Vue 3, TypeScript</p>
-        <p class="tech">The screenshots below show demo data.</p>
+        <p class="tech">The screenshots show demo data.</p>
       </div>
-      <dl class="facts">
-        <div><dt>18</dt><dd>user stories delivered by the team</dd></div>
-        <div><dt>145</dt><dd>API operations</dd></div>
-        <div><dt>446</dt><dd>automated backend tests</dd></div>
-      </dl>
       <div class="slideshow" role="group" aria-label="Mentoring platform screenshots">
         <input type="checkbox" id="pause" class="pause">
         <div class="slides">
@@ -166,6 +166,11 @@ dl.facts dd { color: var(--soft); }
         </div>
         <label for="pause"><span class="when-playing">Pause slideshow</span><span class="when-paused">Play slideshow</span></label>
       </div>
+      <dl class="facts">
+        <div><dt>18</dt><dd>user stories delivered by the team</dd></div>
+        <div><dt>145</dt><dd>API operations</dd></div>
+        <div><dt>446</dt><dd>automated backend tests</dd></div>
+      </dl>
     </article>
 
     <article class="project card">
