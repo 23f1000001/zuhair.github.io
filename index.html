@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zuhair Khatib | Software and data projects</title>
 <meta name="description" content="Zuhair Khatib is a Data Science undergraduate at IIT Madras who builds web apps and works with data.">
@@ -59,27 +59,16 @@ dl.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 
 dl.facts dt { font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--accent); }
 dl.facts dd { margin-top: .4rem; color: var(--soft); line-height: 1.4; }
 
-.slideshow { position: relative; min-width: 0; }
+.slideshow { position: relative; min-width: 0; cursor: pointer; }
 .slides { display: grid; overflow: hidden; }
-.slides figure { grid-area: 1 / 1; opacity: 0; animation: slide 35s ease-in-out infinite both; }
-.slides figure:nth-child(1) { animation-delay: -1.4s; }
-.slides figure:nth-child(2) { animation-delay: 5.6s; }
-.slides figure:nth-child(3) { animation-delay: 12.6s; }
-.slides figure:nth-child(4) { animation-delay: 19.6s; }
-.slides figure:nth-child(5) { animation-delay: 26.6s; }
-@keyframes slide {
-  0% { opacity: 0; transform: translateX(100%); }
-  4%, 20% { opacity: 1; transform: none; }
-  24%, 100% { opacity: 0; transform: translateX(-100%); }
-}
+.slides figure { grid-area: 1 / 1; opacity: 0; transform: translateX(100%); }
+.slides .current { opacity: 1; transform: none; }
+.slides .before { transform: translateX(-100%); }
+.slides .current, .slides .before, .slides .after { transition: transform .8s ease-in-out, opacity .8s ease-in-out; }
 .slides img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
-.slides figcaption { margin-top: .75rem; padding-right: 10rem; min-height: 3.2em; font-weight: 600; }
-.pause { position: absolute; bottom: 1.5rem; right: 1rem; opacity: 0; }
-.slideshow label { position: absolute; right: 0; bottom: 1.25rem; padding: .3rem .8rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--card); color: var(--accent); font-size: .9rem; font-weight: 600; cursor: pointer; }
-.pause:focus-visible ~ label { outline: 3px solid var(--gold); outline-offset: 3px; }
-.pause:checked ~ .slides figure { animation-play-state: paused; }
-.when-paused, .pause:checked ~ label .when-playing { display: none; }
-.pause:checked ~ label .when-paused { display: inline; }
+.slides figcaption { margin-top: .75rem; padding-right: 8rem; min-height: 3.2em; font-weight: 600; }
+.slideshow .hint { position: absolute; right: 0; bottom: 1.65rem; margin: 0; color: var(--soft); font-size: .95rem; }
+.slideshow:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 10px; }
 
 .project { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; margin-top: 1.25rem; }
 .project p { margin-top: .9rem; }
@@ -114,8 +103,9 @@ dl.facts dd { margin-top: .4rem; color: var(--soft); line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .slides { grid-auto-flow: column; grid-auto-columns: 100%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .slides figure { grid-area: auto; opacity: 1; animation: none; scroll-snap-align: start; }
-  .slideshow label, .pause { display: none; }
+  .slides figure { grid-area: auto; opacity: 1; transform: none; scroll-snap-align: start; }
+  .slideshow { cursor: auto; }
+  .slideshow .hint { display: none; }
 }
 </style>
 </head>
@@ -155,16 +145,15 @@ dl.facts dd { margin-top: .4rem; color: var(--soft); line-height: 1.4; }
         <p class="tech">Flask, PostgreSQL, Vue 3, TypeScript</p>
         <p class="tech">The screenshots show demo data.</p>
       </div>
-      <div class="slideshow" role="group" aria-label="Mentoring platform screenshots">
-        <input type="checkbox" id="pause" class="pause">
+      <div class="slideshow" role="group" tabindex="0" aria-label="Mentoring platform screenshots. Press Enter for the next one.">
         <div class="slides">
-          <figure><img src="images/mentoring-student-dashboard.webp" loading="lazy" width="1280" height="800" alt="Student dashboard with session counts, the active session and past sessions"><figcaption>Student dashboard</figcaption></figure>
+          <figure class="current"><img src="images/mentoring-student-dashboard.webp" loading="lazy" width="1280" height="800" alt="Student dashboard with session counts, the active session and past sessions"><figcaption>Student dashboard</figcaption></figure>
           <figure><img src="images/mentoring-student-session.webp" loading="lazy" width="1280" height="800" alt="Session page with a chat between a student and mentor"><figcaption>Mentoring session</figcaption></figure>
           <figure><img src="images/mentoring-program-management.webp" loading="lazy" width="1280" height="800" alt="Admin settings page with queue health and rules for requests"><figcaption>Program settings</figcaption></figure>
           <figure><img src="images/mentoring-admin-reports.webp" loading="lazy" width="1280" height="800" alt="Reports page with this week's figures and an archive of past weeks"><figcaption>Admin reports</figcaption></figure>
           <figure><img src="images/mentoring-report-a4.webp" loading="lazy" width="1280" height="800" alt="Printable weekly report with totals, bar charts and check-in results"><figcaption>Weekly report, ready to print</figcaption></figure>
         </div>
-        <label for="pause"><span class="when-playing">Pause slideshow</span><span class="when-paused">Play slideshow</span></label>
+        <p class="hint">Click for next</p>
       </div>
       <dl class="facts">
         <div><dt>18</dt><dd>user stories delivered by the team</dd></div>
@@ -252,5 +241,6 @@ dl.facts dd { margin-top: .4rem; color: var(--soft); line-height: 1.4; }
     </div>
   </section>
 </main>
+<script src="slideshow.js"></script>
 </body>
 </html>
