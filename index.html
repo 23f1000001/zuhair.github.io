@@ -1,41 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zuhair Khatib</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuhair Khatib | Software and data projects</title>
+<meta name="description" content="Zuhair Khatib is a Data Science undergraduate at IIT Madras who builds web apps and works with data.">
+<meta property="og:title" content="Zuhair Khatib">
+<meta property="og:description" content="Web apps, machine learning and data analysis projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zuhairkhatib.com/">
+<link rel="canonical" href="https://zuhairkhatib.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%237a1f2e'/><path d='M9 9h14v3L13.5 20H23v3H9v-3l9.500-8H9z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root {
+  color-scheme: only light;
+  --bg: #fbf5ee; --card: #ffffff; --ink: #2a1f22; --soft: #6f625f; --line: #eadfd3;
+  --accent: #7a1f2e; --on-accent: #ffffff; --title: #5e1522; --gold: #c9a24b;
+  --band: #5e1522; --hero: linear-gradient(110deg, #fff 0%, #fffaf4 68%, #f4e9d8 100%);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 Inter, "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; color: var(--title); text-wrap: balance; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      background-color: #f5f5f5;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #333;
-    }
+header { background: linear-gradient(110deg, #5e1522, #7a1f2e); border-bottom: 3px solid var(--gold); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.brand { color: #fff; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
 
-    .container {
-      text-align: center;
-      padding: 2rem;
-    }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2.25rem; }
+.intro { padding-block: 2.5rem 3.5rem; }
+.hero { padding: clamp(1.75rem, 6vw, 4rem); background: var(--hero); box-shadow: 0 12px 32px #5e15220c; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); font-weight: 700; letter-spacing: -.035em; max-width: 16em; }
+.hero p { max-width: 36em; margin-top: 1.25rem; font-size: 1.15rem; color: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.button { padding: .65rem 1.25rem; border: 1px solid var(--accent); border-radius: 10px; font-weight: 600; text-decoration: none; }
+.button.main { background: var(--accent); color: var(--on-accent); }
+.button:hover { text-decoration: underline; }
 
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-  </style>
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+.meta, .tech { color: var(--soft); font-size: .95rem; }
+.meta { margin-top: .4rem; }
+
+#projects > h2 { margin-bottom: 1.25rem; }
+.lead-project { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: center; }
+.lead-project p + p { margin-top: 1rem; }
+dl.facts { display: grid; gap: 1.1rem; }
+dl.facts div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; gap: 1rem; }
+dl.facts div + div { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+dl.facts dt { font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--accent); }
+dl.facts dd { color: var(--soft); }
+
+.project { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; margin-top: 1.25rem; }
+.project p { margin-top: .9rem; }
+.project img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+
+.about { padding-block: 4rem; }
+.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.about h2 { margin-bottom: 1.25rem; font-size: 1.4rem; }
+.about ul { list-style: none; padding: 0; }
+.about li + li { margin-top: .9rem; }
+.about li strong { font-weight: 600; }
+.about li span { display: block; color: var(--soft); }
+
+.contact { background: var(--band); color: #fff; padding: 3.5rem 0; }
+.contact h2 { color: #fff; }
+.contact p { max-width: 34em; margin: .75rem 0 1.5rem; }
+.contact .button { color: #fff; border-color: var(--gold); }
+.contact .button.main { background: var(--gold); color: #2a1f22; }
+
+@media (max-width: 760px) {
+  .wrap { padding-inline: 1rem; }
+  .intro { padding-block: 1.25rem 2.5rem; }
+  .card { padding: 1.5rem; }
+  .lead-project, .project, .about .wrap { grid-template-columns: minmax(0, 1fr); }
+  .lead-project, .project { gap: 1.75rem; }
+  nav { gap: .9rem; font-size: .95rem; }
+  .brand { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>hello this is Zuhair Khatib!<br>An undergrad at IIT Madras</h1>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">Zuhair Khatib</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <div class="card hero">
+    <h1>I build web apps and find out what data can really tell you.</h1>
+    <p>I'm Zuhair, a Data Science undergraduate at IIT Madras. I'm looking for entry-level software, data and machine learning roles.</p>
+    <div class="actions">
+      <a class="button main" href="#projects">See my projects</a>
+      <a class="button" href="https://github.com/23f1000001">GitHub</a>
+      <a class="button" href="https://www.linkedin.com/in/zuhair-khatib">LinkedIn</a>
+    </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2>Projects</h2>
+    <article class="lead-project card">
+      <div>
+        <h3>IIT Madras BS Mentoring Platform</h3>
+        <p class="meta">IIT Madras coursework, product manager and full-stack developer in a team of five, 2026</p>
+        <p>Connects students with alumni mentors, from the first request to the end of the mentorship. A moderator reviews each request and forwards it to suitable mentors, and the first to accept is matched.</p>
+        <p>I took the product from requirements to delivery and led the admin reports, using AI coding tools to move faster.</p>
+        <p class="tech">Flask, PostgreSQL, Vue 3, TypeScript</p>
+      </div>
+      <dl class="facts">
+        <div><dt>18</dt><dd>user stories delivered by the team</dd></div>
+        <div><dt>145</dt><dd>API operations</dd></div>
+        <div><dt>446</dt><dd>automated backend tests</dd></div>
+      </dl>
+    </article>
+
+    <article class="project card">
+      <div>
+        <h3>Hospital Management System</h3>
+        <p class="meta">IIT Madras coursework, individual project, grade S, 2026</p>
+        <p>Patients book visits, doctors record treatment and admins oversee both. The database itself blocks double bookings, and reminders and monthly reports run in the background.</p>
+        <p class="tech">Flask, Vue 3, Celery, Redis, SQLite</p>
+        <p><a href="https://github.com/23f1000001/hospital-management-system">View the hospital system on GitHub</a></p>
+      </div>
+      <img src="images/hospital.webp" width="1200" height="750" alt="Booking page where a patient picks a doctor, date and time slot">
+    </article>
+
+    <article class="project card">
+      <div>
+        <h3>Comment Category Prediction</h3>
+        <p class="meta">IIT Madras coursework, Kaggle competition, grade A, 2026</p>
+        <p>Sorts 198,000 online comments into four categories. I compared four models, and LightGBM came out ahead. It finished 920th of 2,744 on the final leaderboard, in the top 34%.</p>
+        <p class="tech">Python, scikit-learn, LightGBM, pandas</p>
+        <p><a href="https://github.com/23f1000001/comment-category-prediction">View the comment classifier on GitHub</a></p>
+      </div>
+      <img src="images/comments.webp" loading="lazy" width="1189" height="590" alt="Bar chart comparing four models, with LightGBM highest at 0.912 weighted F1">
+    </article>
+
+    <article class="project card">
+      <div>
+        <h3>Food Delivery Retention Analysis</h3>
+        <p class="meta">IIT Madras coursework, individual project, 2026</p>
+        <p>What makes customers leave? In this simulated dataset, nothing does. 18 statistical tests found no pattern, and half the orders were dated before the customer had signed up. My advice was to fix the data before paying for a campaign.</p>
+        <p class="tech">Python, pandas, SciPy, scikit-learn</p>
+        <p><a href="https://github.com/23f1000001/food-delivery-retention-analysis">View the retention analysis on GitHub</a></p>
+      </div>
+      <img src="images/retention.webp" loading="lazy" width="1200" height="805" alt="Chart showing every customer group has an inactive rate close to 49.7%">
+    </article>
+
+    <article class="project card">
+      <div>
+        <h3>Quiz Master</h3>
+        <p class="meta">IIT Madras coursework, individual project, grade S, 2025</p>
+        <p>Admins build timed quizzes and students take them against a countdown. Every answer is saved, so students can see exactly what they got wrong and try again.</p>
+        <p class="tech">Flask, SQLAlchemy, SQLite, Bootstrap</p>
+        <p><a href="https://github.com/23f1000001/quiz-master">View Quiz Master on GitHub</a></p>
+      </div>
+      <img src="images/quiz.webp" loading="lazy" width="1200" height="720" alt="Quiz results page marking each answer as correct or incorrect">
+    </article>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="card">
+        <h2>Education and training</h2>
+        <ul>
+          <li><strong>BS in Data Science and Applications</strong><span>IIT Madras, expected January 2028</span></li>
+          <li><strong>Diploma in Programming</strong><span>IIT Madras, 2026</span></li>
+          <li><strong>Diploma in Data Science</strong><span>IIT Madras, 2026</span></li>
+          <li><strong>AWS Academy: Cloud Foundations and Data Engineering</strong><span>Training badges, 2026</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>What I work with</h2>
+        <ul>
+          <li><strong>Languages</strong><span>Python, SQL, JavaScript, TypeScript, Java</span></li>
+          <li><strong>Web and data</strong><span>Flask, Vue 3, REST APIs, PostgreSQL, SQLite, Redis, Celery</span></li>
+          <li><strong>Machine learning and analysis</strong><span>scikit-learn, LightGBM, pandas, SciPy</span></li>
+          <li><strong>Tools</strong><span>Git, Linux, pytest, Claude Code, GitHub Copilot</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Hiring, or have a question?</h2>
+      <p>Send me a message on LinkedIn. My code is on GitHub.</p>
+      <div class="actions">
+        <a class="button main" href="https://www.linkedin.com/in/zuhair-khatib">Message me on LinkedIn</a>
+        <a class="button" href="https://github.com/23f1000001">Browse my GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
 </body>
 </html>
