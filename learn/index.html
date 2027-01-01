@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <body style="font-family: sans-serif; padding: 20px;">
+        <h3> 1. Type HTML/JS here:</h3>
+        <textarea id="code-box" rows="6" cols="50">
+            <h2 style="color: blue;">Hello!</h2>
+            <button onclick="alert('It works')">Click Me</button>
+        </textarea>
+        <br><br>
+
+        <button onClick="runCode()">Run Code</button>
+
+        <h3> 2. Live Output (Sandboxed Iframe):</h3>
+        <iframe id="output-frame" sandbox="allow-scripts allow-modals" style="width: 400px;
+        height: 150px; border: 2px solid black;"></iframe>
+
+        <script>
+            function runCode() {
+                const userCode = document.getElementById("code-box").value;
+                document.getElementById("output-frame").srcdoc = userCode;
+            }
+        </script>
+    </body>
+</html>
